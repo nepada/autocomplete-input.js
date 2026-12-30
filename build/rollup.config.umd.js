@@ -19,7 +19,7 @@ export default [
             exports: 'auto',
             sourcemap: true,
             globals: {
-                'corejs-typeahead/dist/bloodhound': 'Bloodhound',
+                'corejs-typeahead/dist/bloodhound.js': 'Bloodhound',
                 'jquery': 'jQuery',
                 'nette-forms': 'Nette',
             },
@@ -48,7 +48,7 @@ export default [
             exports: 'auto',
             sourcemap: true,
             globals: {
-                'corejs-typeahead/dist/bloodhound': 'Bloodhound',
+                'corejs-typeahead/dist/bloodhound.js': 'Bloodhound',
                 'jquery': 'jQuery',
                 'nette-forms': 'Nette',
             },

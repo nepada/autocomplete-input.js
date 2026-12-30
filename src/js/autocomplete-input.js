@@ -1,4 +1,4 @@
 import Nette from 'nette-forms';
-import initializeAutocomplete from './index';
+import initializeAutocomplete from './index.js';
 
 initializeAutocomplete(Nette);

@@ -1,8 +1,8 @@
 (function (global, factory) {
-    typeof exports === 'object' && typeof module !== 'undefined' ? factory(require('nette-forms'), require('jquery'), require('corejs-typeahead/dist/typeahead.jquery'), require('corejs-typeahead/dist/bloodhound')) :
-    typeof define === 'function' && define.amd ? define(['nette-forms', 'jquery', 'corejs-typeahead/dist/typeahead.jquery', 'corejs-typeahead/dist/bloodhound'], factory) :
+    typeof exports === 'object' && typeof module !== 'undefined' ? factory(require('nette-forms'), require('jquery'), require('corejs-typeahead/dist/typeahead.jquery.js'), require('corejs-typeahead/dist/bloodhound.js')) :
+    typeof define === 'function' && define.amd ? define(['nette-forms', 'jquery', 'corejs-typeahead/dist/typeahead.jquery.js', 'corejs-typeahead/dist/bloodhound.js'], factory) :
     (global = typeof globalThis !== 'undefined' ? globalThis : global || self, factory(global.Nette, global.jQuery, null, global.Bloodhound));
-})(this, (function (Nette, $, typeahead_jquery, Bloodhound) { 'use strict';
+})(this, (function (Nette, $, typeahead_jquery_js, Bloodhound) { 'use strict';
 
     function defaultTypeaheadFactory(input) {
       let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};

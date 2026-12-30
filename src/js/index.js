@@ -1,6 +1,6 @@
 import $ from 'jquery';
-import 'corejs-typeahead/dist/typeahead.jquery';
-import Bloodhound from 'corejs-typeahead/dist/bloodhound';
+import 'corejs-typeahead/dist/typeahead.jquery.js';
+import Bloodhound from 'corejs-typeahead/dist/bloodhound.js';
 
 function defaultTypeaheadFactory(input, options = {}) {
     const $input = $(input);

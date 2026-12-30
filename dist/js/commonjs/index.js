@@ -3,8 +3,8 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 var $ = require('jquery');
-require('corejs-typeahead/dist/typeahead.jquery');
-var Bloodhound = require('corejs-typeahead/dist/bloodhound');
+require('corejs-typeahead/dist/typeahead.jquery.js');
+var Bloodhound = require('corejs-typeahead/dist/bloodhound.js');
 
 function defaultTypeaheadFactory(input, options = {}) {
     const $input = $(input);
