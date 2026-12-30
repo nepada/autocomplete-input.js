@@ -67,7 +67,8 @@ function bootstrap5TypeaheadFactory(input, options = {}) {
         attrs.class = $wrapper.attr('class') + ' ' + (attrs.class || '');
         attrs.style = $wrapper.attr('style') + ' ' + (attrs.style || '');
         $wrapper.attr(attrs);
-        $wrapper.prevAll().prependTo($wrapper);
+        // prevAll() returns the closest sibling first
+        $wrapper.prepend($wrapper.prevAll().get().reverse());
         $wrapper.nextAll().appendTo($wrapper);
         $wrapper.unwrap();
     }

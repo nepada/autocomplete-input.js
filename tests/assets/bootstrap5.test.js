@@ -39,4 +39,14 @@ describe('bootstrap5TypeaheadFactory', () => {
         expect($wrapper.children('[name=foo]')).toHaveLength(1);
         expect($wrapper.children().last().is('label')).toBe(true);
     });
+
+    test('keeps the order of form-floating children', () => {
+        document.body.innerHTML = `<form><div class="form-floating"><i></i><b></b>${INPUT}<label>Foo</label><small></small></div></form>`;
+        Nette.initForm(document.forms[0]);
+
+        const children = $('.form-floating').children('i, b, [name=foo], label, small').get();
+        expect(children.map((element) => {
+            return element.localName;
+        })).toEqual(['i', 'b', 'input', 'label', 'small']);
+    });
 });
