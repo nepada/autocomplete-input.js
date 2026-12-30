@@ -9,17 +9,13 @@ function defaultTypeaheadFactory(input, options = {}) {
     const autocompleteMinLength = $input.data('autocompleteMinLength');
 
     $input.typeahead(
-        $.extend(
-            {
-                highlight: true,
-                autoselect: true,
-                minLength: 1,
-            },
-            options,
-            {
-                minLength: autocompleteMinLength,
-            },
-        ),
+        {
+            highlight: true,
+            autoselect: true,
+            minLength: 1,
+            ...options,
+            ...(autocompleteMinLength === undefined ? {} : {minLength: autocompleteMinLength}),
+        },
         {
             source: new Bloodhound({
                 queryTokenizer: Bloodhound.tokenizers.whitespace,
@@ -42,20 +38,15 @@ function defaultTypeaheadFactory(input, options = {}) {
 function bootstrap5TypeaheadFactory(input, options = {}) {
     defaultTypeaheadFactory(
         input,
-        $.extend(
-            {},
-            options,
-            {
-                classNames: $.extend(
-                    {
-                        menu: 'dropdown-menu',
-                        suggestion: 'dropdown-item',
-                        cursor: 'active',
-                    },
-                    options.classNames,
-                ),
+        {
+            ...options,
+            classNames: {
+                menu: 'dropdown-menu',
+                suggestion: 'dropdown-item',
+                cursor: 'active',
+                ...options.classNames,
             },
-        ),
+        },
     );
 
     const $input = $(input);
@@ -63,9 +54,9 @@ function bootstrap5TypeaheadFactory(input, options = {}) {
     const $wrapper = $input.parent();
     if ($wrapper.parent().is('.form-floating')) {
         // Merge with form-floating wrapper, if possible
-        const attrs = Object.fromEntries(Array.from($wrapper.parent().prop('attributes')).map((item) => {return [item.name, item.value];}));
-        attrs.class = $wrapper.attr('class') + ' ' + (attrs.class || '');
-        attrs.style = $wrapper.attr('style') + ' ' + (attrs.style || '');
+        const attrs = Object.fromEntries(Array.from($wrapper.parent().prop('attributes'), ({name, value}) => {return [name, value];}));
+        attrs.class = `${$wrapper.attr('class')} ${attrs.class || ''}`;
+        attrs.style = `${$wrapper.attr('style')} ${attrs.style || ''}`;
         $wrapper.attr(attrs);
         // prevAll() returns the closest sibling first
         $wrapper.prepend($wrapper.prevAll().get().reverse());
@@ -103,7 +94,7 @@ function initializeAutocomplete(Nette, typeaheadFactory = null) {
     // Tap into Nette.initForm() to provide AJAX snippet support via e.g. Naja
     const originalInitForm = Nette.initForm;
     Nette.initForm = (form) => {
-        originalInitForm.apply(Nette, [form]);
+        originalInitForm.call(Nette, form);
         initializeForm(form, typeaheadFactory);
     };
 }

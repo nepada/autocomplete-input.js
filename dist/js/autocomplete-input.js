@@ -10,13 +10,15 @@
       const autocompleteUrl = $input.data('autocompleteUrl');
       const autocompleteQueryPlaceholder = $input.data('autocompleteQueryPlaceholder') || '__QUERY_PLACEHOLDER__';
       const autocompleteMinLength = $input.data('autocompleteMinLength');
-      $input.typeahead($.extend({
+      $input.typeahead({
         highlight: true,
         autoselect: true,
-        minLength: 1
-      }, options, {
-        minLength: autocompleteMinLength
-      }), {
+        minLength: 1,
+        ...options,
+        ...(autocompleteMinLength === undefined ? {} : {
+          minLength: autocompleteMinLength
+        })
+      }, {
         source: new Bloodhound({
           queryTokenizer: Bloodhound.tokenizers.whitespace,
           datumTokenizer: Bloodhound.tokenizers.whitespace,
@@ -53,7 +55,7 @@
       // Tap into Nette.initForm() to provide AJAX snippet support via e.g. Naja
       const originalInitForm = Nette.initForm;
       Nette.initForm = form => {
-        originalInitForm.apply(Nette, [form]);
+        originalInitForm.call(Nette, form);
         initializeForm(form, typeaheadFactory);
       };
     }
