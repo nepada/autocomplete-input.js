@@ -39,6 +39,7 @@
   }
 }
 
+.input-group-lg > .twitter-typeahead > .tt-hint,
 .input-group-lg > .twitter-typeahead > .tt-input {
   height: $input-height-lg;
   padding: $input-padding-y-lg $input-padding-x-lg;
@@ -47,6 +48,7 @@
   @include border-radius($input-border-radius-lg);
 }
 
+.input-group-sm > .twitter-typeahead > .tt-hint,
 .input-group-sm > .twitter-typeahead > .tt-input {
   height: $input-height-sm;
   padding: $input-padding-y-sm $input-padding-x-sm;
