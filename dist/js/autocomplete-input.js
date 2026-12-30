@@ -33,7 +33,8 @@
       $hint.removeAttr('data-nette-rules');
     }
     function initializeForm(form, typeaheadFactory) {
-      $(form).find('input[data-autocomplete-url]').each((idx, input) => {
+      // Use form.elements to include inputs associated via the form attribute
+      $(Array.from(form.elements)).filter('input[data-autocomplete-url]').each((idx, input) => {
         if (!$(input).data('ttTypeahead')) {
           typeaheadFactory(input);
         }

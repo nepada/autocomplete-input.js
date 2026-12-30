@@ -36,6 +36,14 @@ describe.each(testInstances)('%s', (name, load) => {
         expect($('.twitter-typeahead')).toHaveLength(1);
     });
 
+    test('initializes inputs associated via the form attribute', async () => {
+        const {$, Nette} = await load();
+        document.body.innerHTML = `<form id="form"></form>${INPUT.replace('<input', '<input form="form"')}`;
+        Nette.initForm(document.forms[0]);
+
+        expect($('[name=foo]').data('ttTypeahead')).toBeDefined();
+    });
+
     test('hint input has no autocomplete URL and no validation rules', async () => {
         const {$, Nette} = await load();
         document.body.innerHTML = `<form>${INPUT}</form>`;
