@@ -47,7 +47,11 @@ Nette.initOnLoad();
 
 #### Bootstrap 5 support
 
-- Include [_bootstrap5.scss](src/scss/_bootstrap5.scss) partial into your SCSS styles.
+- Include [_bootstrap5.scss](src/scss/_bootstrap5.scss) partial into your SCSS styles. It uses Bootstrap variables and mixins, so load it using `@import` (not `@use`) after Bootstrap:
+```scss
+@import "bootstrap/scss/bootstrap";
+@import "@nepada/autocomplete-input/src/scss/bootstrap5";
+```
 - Use customized typeahead factory during JS initialization:
 ```js
 import Nette from 'nette-forms';
@@ -59,5 +63,9 @@ Nette.initOnLoad();
 
 #### Bootstrap 4 support
 
-- Include [_bootstrap4.scss](src/scss/_bootstrap4.scss) partial into your SCSS styles.
+- Include [_bootstrap4.scss](src/scss/_bootstrap4.scss) partial into your SCSS styles. It uses Bootstrap variables, mixins and classes, so load it using `@import` (not `@use`) after Bootstrap:
+```scss
+@import "bootstrap/scss/bootstrap";
+@import "@nepada/autocomplete-input/src/scss/bootstrap4";
+```
 
