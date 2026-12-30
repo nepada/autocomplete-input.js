@@ -6,6 +6,31 @@
   }
 }
 
+// Sizing must precede the .input-group rules, they have the same specificity and reset the border radius
+.input-group-lg > .twitter-typeahead:not(.form-floating) {
+  > .form-control {
+    padding: $input-padding-y-lg $input-padding-x-lg;
+    @include font-size($input-font-size-lg);
+    @include border-radius($input-border-radius-lg);
+  }
+
+  .dropdown-item {
+    @include font-size($input-font-size-lg);
+  }
+}
+
+.input-group-sm > .twitter-typeahead:not(.form-floating) {
+  > .form-control {
+    padding: $input-padding-y-sm $input-padding-x-sm;
+    @include font-size($input-font-size-sm);
+    @include border-radius($input-border-radius-sm);
+  }
+
+  .dropdown-item {
+    @include font-size($input-font-size-sm);
+  }
+}
+
 .input-group {
   > .twitter-typeahead {
     position: relative; // For focus state's z-index
@@ -33,29 +58,5 @@
 
   > .twitter-typeahead:not(:first-child) > .form-control {
     @include border-start-radius(0);
-  }
-}
-
-.input-group-lg > .twitter-typeahead:not(.form-floating) {
-  > .form-control {
-    padding: $input-padding-y-lg $input-padding-x-lg;
-    @include font-size($input-font-size-lg);
-    @include border-radius($input-border-radius-lg);
-  }
-
-  .dropdown-item {
-    @include font-size($input-font-size-lg);
-  }
-}
-
-.input-group-sm > .twitter-typeahead:not(.form-floating) {
-  > .form-control {
-    padding: $input-padding-y-sm $input-padding-x-sm;
-    @include font-size($input-font-size-sm);
-    @include border-radius($input-border-radius-sm);
-  }
-
-  .dropdown-item {
-    @include font-size($input-font-size-sm);
   }
 }
