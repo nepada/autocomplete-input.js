@@ -43,7 +43,7 @@
         "nette-forms": "^3.0.3",
         "rollup": "^5.2.1"
     },
-    "main": "dist/js/commonjs/index.js",
+    "main": "src/js/index.js",
     "module": "src/js/index.js",
     "files": [
         "src",
@@ -53,8 +53,7 @@
         "lint": "eslint src build tests/assets",
         "test": "jest --config tests/jest.config.json --rootDir .",
         "clean": "rm -rf ./dist/*",
-        "build:cjs": "rollup --config build/rollup.config.cjs.js",
         "build:umd": "rollup --config build/rollup.config.umd.js",
-        "build": "npm run clean && npm run build:cjs && npm run build:umd"
+        "build": "npm run clean && npm run build:umd"
     }
 }
