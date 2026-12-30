@@ -22,7 +22,7 @@ This package provides [corejs-typeahead](https://www.npmjs.com/package/corejs-ty
 
 #### Using precompiled JS bundle
 
-Using precompiled bundles is the quick'n'dirty way of getting client side validation to work.
+Using precompiled bundles is the quick'n'dirty way of getting the autocomplete to work.
 
 ```html
 <script src="https://unpkg.com/jquery@%5E3.5.0/dist/jquery.min.js"></script>
@@ -33,9 +33,9 @@ Using precompiled bundles is the quick'n'dirty way of getting client side valida
 
 #### Building your own JS bundle
 
-It is highly recommended to install the client side package via nmp and compile your own bundle.
+It is highly recommended to install the client side package via npm and compile your own bundle.
 
-Here is an example script for initialization of phone number input and Nette forms.  
+Here is an example script for initialization of autocomplete input and Nette forms.
 
 ```js
 import Nette from 'nette-forms';
