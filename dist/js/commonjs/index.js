@@ -47,14 +47,18 @@ function bootstrap5TypeaheadFactory(input, options = {}) {
     defaultTypeaheadFactory(
         input,
         $.extend(
-            {
-                classNames: {
-                    menu: 'dropdown-menu',
-                    suggestion: 'dropdown-item',
-                    cursor: 'active',
-                },
-            },
+            {},
             options,
+            {
+                classNames: $.extend(
+                    {
+                        menu: 'dropdown-menu',
+                        suggestion: 'dropdown-item',
+                        cursor: 'active',
+                    },
+                    options.classNames,
+                ),
+            },
         ),
     );
 

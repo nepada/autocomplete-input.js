@@ -20,6 +20,15 @@ describe('bootstrap5TypeaheadFactory', () => {
         expect($('.tt-hint').attr('placeholder')).toBe('');
     });
 
+    test('custom class names are merged with Bootstrap class names', async () => {
+        const {bootstrap5TypeaheadFactory} = await import('../../src/js/index.js');
+        document.body.innerHTML = INPUT;
+        bootstrap5TypeaheadFactory(document.querySelector('input'), {classNames: {menu: 'dropdown-menu custom'}});
+
+        expect($('[name=foo]').data('ttTypeahead').classes)
+            .toMatchObject({menu: 'dropdown-menu custom', suggestion: 'dropdown-item', cursor: 'active'});
+    });
+
     test('merges the wrapper with form-floating', () => {
         document.body.innerHTML = `<form><div class="form-floating mb-3" id="wrapper">${INPUT}<label>Foo</label></div></form>`;
         Nette.initForm(document.forms[0]);
