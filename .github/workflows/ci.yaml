@@ -30,6 +30,8 @@ jobs:
         run: npm run lint
       - name: Build
         run: npm run build
+      - name: Tests
+        run: npm run test
 
   dependabot:
     runs-on: ubuntu-latest

@@ -1,5 +1,6 @@
 import globals from 'globals';
 import config from '@nepada/eslint-config';
+import jestPlugin from 'eslint-plugin-jest';
 
 const languageOptions = {
     globals: {
@@ -9,6 +10,10 @@ const languageOptions = {
 
 export default [
     ...config.default,
+    {
+        ...jestPlugin.configs['flat/recommended'],
+        files: ['tests/**/*.js'],
+    },
     {
         languageOptions,
     },
