@@ -28,7 +28,7 @@ Using precompiled bundles is the quick'n'dirty way of getting client side valida
 <script src="https://unpkg.com/jquery@%5E3.5.0/dist/jquery.min.js"></script>
 <script src="https://unpkg.com/corejs-typeahead@%5E1.3.1/dist/typeahead.bundle.min.js"></script>
 <script src="https://unpkg.com/nette-forms@%5E3.0.3/src/assets/netteForms.min.js"></script>
-<script src="https://unpkg.com/nette-forms@%5E1.0.0/dist/js/autocomplete-input.min.js"></script>
+<script src="https://unpkg.com/@nepada/autocomplete-input@%5E1.0.0/dist/js/autocomplete-input.min.js"></script>
 ```
 
 #### Building your own JS bundle
