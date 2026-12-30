@@ -2,7 +2,7 @@ import {babel} from '@rollup/plugin-babel';
 import commonjs from '@rollup/plugin-commonjs';
 import json from '@rollup/plugin-json';
 import {nodeResolve} from '@rollup/plugin-node-resolve';
-import rollupTerser from '@rollup/plugin-terser';
+import terser from '@rollup/plugin-terser';
 
 
 export default [
@@ -62,7 +62,7 @@ export default [
                 babelHelpers: 'bundled',
                 presets: [['@babel/preset-env', {targets: '> 1%, cover 95%, not dead'}]],
             }),
-            rollupTerser(),
+            terser(),
         ],
     },
 ];
